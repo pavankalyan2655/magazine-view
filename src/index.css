@@ -1,0 +1,6 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-ivory text-navy font-sans}
+.glass{@apply bg-white/60 backdrop-blur-xl border border-white/50 shadow-xl rounded-3xl}
+.glass-dark{@apply bg-navy/60 backdrop-blur-xl border border-white/10 shadow-xl rounded-3xl text-white}
+.btn{@apply rounded-full px-6 py-3 font-semibold transition active:scale-95}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
