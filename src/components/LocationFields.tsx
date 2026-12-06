@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {api,errMsg} from '../api';
+import {api,errMsg,expectLocations} from '../api';
 
 type Props={
   state:string;
@@ -13,7 +13,7 @@ type Props={
 export default function LocationFields({state,district,onStateChange,onDistrictChange,className='',required=false}:Props){
   const [locations,setLocations]=useState<Record<string,string[]>>({});
   const [err,setErr]=useState('');
-  useEffect(()=>{api.get('/locations').then(r=>setLocations(r.data)).catch(e=>setErr(errMsg(e)));},[]);
+  useEffect(()=>{api.get('/locations').then(r=>setLocations(expectLocations(r.data))).catch(e=>setErr(errMsg(e)));},[]);
   const districts=locations[state]||[];
   return <>
     <select aria-label="State" required={required} className={className} value={state} onChange={e=>onStateChange(e.target.value)}>

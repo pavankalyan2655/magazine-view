@@ -1,6 +1,17 @@
 import axios from 'axios';
 export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080/api' });
 api.interceptors.request.use(c => { const t = localStorage.getItem('token'); if (t) c.headers.Authorization = `Bearer ${t}`; return c; });
+export const expectArray = <T,>(data: unknown, resource: string): T[] => {
+  if (!Array.isArray(data)) throw new Error(`The server returned an invalid ${resource} response.`);
+  return data;
+};
+export const expectLocations = (data: unknown): Record<string,string[]> => {
+  if (!data || typeof data !== 'object' || Array.isArray(data)
+    || Object.values(data).some(value => !Array.isArray(value) || value.some(item => typeof item !== 'string'))) {
+    throw new Error('The server returned an invalid locations response.');
+  }
+  return data as Record<string,string[]>;
+};
 export type Job = { id: string; providerId?: string; title: string; category: string; district: string; description?: string; businessName?: string;
   salaryMin?: number; salaryMax?: number; paymentType?: string; workType?: string; vacancies?: number; skills?: string[];
   state?: string; status: string; location?: any; contactVisibility?: string; publishedAt: string; expiresAt: string };

@@ -1,6 +1,6 @@
 import {ChangeEvent,useEffect,useState} from 'react';
 import {Navigate,useLocation} from 'react-router-dom';
-import {api,Job,errMsg,getUser} from '../api';
+import {api,Job,errMsg,getUser,expectArray} from '../api';
 import {t} from '../i18n';
 import LocationFields from '../components/LocationFields';
 import JobCard from '../components/JobCard';
@@ -21,7 +21,7 @@ export default function Jobs(){
     if(!category||!f.state||!f.district){setJobs([]);setLoading(false);return;}
     setLoading(true);
     api.get('/jobs/search',{params:{...f,category}})
-      .then(r=>setJobs(r.data))
+      .then(r=>setJobs(expectArray<Job>(r.data,'job search')))
       .catch(e=>setErr(errMsg(e)))
       .finally(()=>setLoading(false));
   },[category,f]);

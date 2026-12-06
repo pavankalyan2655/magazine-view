@@ -1,9 +1,9 @@
-import {useEffect,useState} from 'react'; import {Navigate} from 'react-router-dom'; import {api,errMsg,getUser} from '../api'; import LocationFields from '../components/LocationFields';
+import {useEffect,useState} from 'react'; import {Navigate} from 'react-router-dom'; import {api,errMsg,getUser,expectArray} from '../api'; import LocationFields from '../components/LocationFields';
 export default function Workers(){
   const [list,setL]=useState<any[]>([]); const [cats,setC]=useState<string[]>([]); const [state,setState]=useState(''); const [district,setDist]=useState(''); const [category,setCat]=useState(''); const [km,setKm]=useState(25);
   const [pos,setPos]=useState<any>(null); const [phones,setPh]=useState<Record<string,string>>({}); const [err,setErr]=useState(''); const [loading,setLoading]=useState(true);
-  useEffect(()=>{api.get('/categories').then(r=>setC(r.data)).catch(e=>setErr(errMsg(e)));},[]);
-  useEffect(()=>{setLoading(true);api.get('/seekers/search',{params:{category:category||undefined,state:state||undefined,district:district||undefined,...(pos||{}),km}}).then(r=>setL(r.data)).catch(e=>setErr(errMsg(e))).finally(()=>setLoading(false));},[category,state,district,pos,km]);
+  useEffect(()=>{api.get('/categories').then(r=>setC(expectArray<string>(r.data,'categories'))).catch(e=>setErr(errMsg(e)));},[]);
+  useEffect(()=>{setLoading(true);api.get('/seekers/search',{params:{category:category||undefined,state:state||undefined,district:district||undefined,...(pos||{}),km}}).then(r=>setL(expectArray<any>(r.data,'worker search'))).catch(e=>setErr(errMsg(e))).finally(()=>setLoading(false));},[category,state,district,pos,km]);
   if(!getUser()) return <Navigate to="/login"/>;
   const contact=async(id:string)=>{try{setPh({...phones,[id]:(await api.get(`/seekers/${id}/contact`)).data.phone});}catch(e){setErr(errMsg(e));}};
   return <div><h2 className="font-serif text-4xl font-bold">Find Workers</h2>

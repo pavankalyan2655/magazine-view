@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {motion} from 'framer-motion';
-import {api,errMsg,Job} from '../api';
+import {api,errMsg,Job,expectArray} from '../api';
 import JobCard from '../components/JobCard';
 import {categoryImage} from '../categoryImages';
 
@@ -9,7 +9,7 @@ const desc:Record<string,string>={'Daily Labour':'Construction, loading, farm an
 
 function Row({title,category,sub}:{title:string;category?:string;sub:string}){
   const [jobs,setJ]=useState<Job[]|null>(null); const [err,setErr]=useState('');
-  useEffect(()=>{setErr('');api.get('/jobs',{params:{category,size:10}}).then(r=>setJ(r.data.content)).catch(e=>{setErr(errMsg(e));setJ([]);});},[category]);
+  useEffect(()=>{setErr('');api.get('/jobs',{params:{category,size:10}}).then(r=>setJ(expectArray<Job>(r.data?.content,'job list'))).catch(e=>{setErr(errMsg(e));setJ([]);});},[category]);
   if(jobs&&jobs.length===0&&!err) return null;
   return <section className="mt-10">
     <div className="flex justify-between items-end"><div><h3 className="font-serif text-3xl font-bold">{title}</h3><p className="text-sm opacity-70">{sub}</p></div>

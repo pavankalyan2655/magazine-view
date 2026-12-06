@@ -1,7 +1,7 @@
 import {FormEvent,useEffect,useState} from 'react';
 import {Link,useNavigate} from 'react-router-dom';
 import {ArrowRight,Search} from 'lucide-react';
-import {api,errMsg,Job} from '../api';
+import {api,errMsg,Job,expectArray} from '../api';
 import JobCard from '../components/JobCard';
 import LocationFields from '../components/LocationFields';
 import {categoryImage} from '../categoryImages';
@@ -36,9 +36,9 @@ export default function Landing(){
 
   useEffect(()=>{
     api.get('/stats').then(r=>setStats(r.data)).catch(e=>setStatsError(errMsg(e)));
-    api.get('/categories').then(r=>setCategories(r.data)).catch(e=>setCategoriesError(errMsg(e)));
+    api.get('/categories').then(r=>setCategories(expectArray<string>(r.data,'categories'))).catch(e=>setCategoriesError(errMsg(e)));
     api.get('/jobs',{params:{size:3}})
-      .then(r=>setFeatured(r.data.content))
+      .then(r=>setFeatured(expectArray<Job>(r.data?.content,'featured jobs')))
       .catch(e=>setFeaturedError(errMsg(e)));
   },[]);
 

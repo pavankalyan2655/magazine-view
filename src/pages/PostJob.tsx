@@ -1,19 +1,19 @@
-import {useEffect,useState} from 'react'; import {Link,useNavigate,useParams} from 'react-router-dom'; import {api,errMsg,Job,daysLeft} from '../api'; import {t} from '../i18n'; import LocationFields from '../components/LocationFields';
+import {useEffect,useState} from 'react'; import {Link,useNavigate,useParams} from 'react-router-dom'; import {api,errMsg,Job,daysLeft,expectArray} from '../api'; import {t} from '../i18n'; import LocationFields from '../components/LocationFields';
 const findOpenJob=(jobs:Job[])=>jobs.find(job=>job.status==='OPEN'&&(!job.expiresAt||daysLeft(job)>0))||null;
 export default function PostJob(){
   const nav=useNavigate(); const {id}=useParams(); const [cats,setC]=useState<string[]>([]); const [err,setErr]=useState(''); const [busy,setBusy]=useState(false);
   const [f,setF]=useState<any>({title:'',category:'',state:'',district:'',description:'',businessName:'',salaryMin:'',salaryMax:'',paymentType:'DAILY',workType:'FULL_TIME',vacancies:1,contactPhone:'',contactVisibility:'ON_REQUEST',skills:''});
   const [pos,setPos]=useState<any>(null); const [activeJob,setActiveJob]=useState<Job|null>(null); const [checkingLimit,setCheckingLimit]=useState(!id); const [limitErr,setLimitErr]=useState(''); const [limitCheckAttempt,setLimitCheckAttempt]=useState(0);
   useEffect(()=>{let cancelled=false;
-    api.get('/categories').then(r=>{if(!cancelled)setC(r.data);}).catch(e=>{if(!cancelled)setErr(errMsg(e));});
+    api.get('/categories').then(r=>{if(!cancelled)setC(expectArray<string>(r.data,'categories'));}).catch(e=>{if(!cancelled)setErr(errMsg(e));});
     if(id) api.get(`/jobs/${id}`).then(r=>{if(!cancelled)setF({...r.data,skills:(r.data.skills||[]).join(', '),salaryMin:r.data.salaryMin??'',salaryMax:r.data.salaryMax??'',contactPhone:''});}).catch(e=>{if(!cancelled)setErr(errMsg(e));});
-    else {setCheckingLimit(true);setLimitErr('');api.get<Job[]>('/jobs/mine').then(r=>{if(!cancelled)setActiveJob(findOpenJob(r.data));}).catch(e=>{if(!cancelled)setLimitErr(errMsg(e));}).finally(()=>{if(!cancelled)setCheckingLimit(false);});}
+    else {setCheckingLimit(true);setLimitErr('');api.get('/jobs/mine').then(r=>{if(!cancelled)setActiveJob(findOpenJob(expectArray<Job>(r.data,'your job postings')));}).catch(e=>{if(!cancelled)setLimitErr(errMsg(e));}).finally(()=>{if(!cancelled)setCheckingLimit(false);});}
     return ()=>{cancelled=true;};
   },[id,limitCheckAttempt]);
   const set=(k:string)=>(e:any)=>setF({...f,[k]:e.target.value});
   const gps=()=>navigator.geolocation?.getCurrentPosition(p=>setPos({lat:p.coords.latitude,lng:p.coords.longitude}),()=>setErr('Location denied – the job will still be listed by district.'));
   const submit=async(e:any)=>{e.preventDefault();setBusy(true);setErr('');
-    try{if(!id){const mine=await api.get<Job[]>('/jobs/mine');const openJob=findOpenJob(mine.data);if(openJob){setActiveJob(openJob);setErr('You already have an open job posting. Close it before posting another.');return;}}
+    try{if(!id){const mine=await api.get('/jobs/mine');const openJob=findOpenJob(expectArray<Job>(mine.data,'your job postings'));if(openJob){setActiveJob(openJob);setErr('You already have an open job posting. Close it before posting another.');return;}}
       const body={...f,salaryMin:f.salaryMin!==''?+f.salaryMin:null,salaryMax:f.salaryMax!==''?+f.salaryMax:null,vacancies:+f.vacancies,skills:f.skills?String(f.skills).split(',').map((s:string)=>s.trim()).filter(Boolean):[]};
       const r=id?await api.put(`/jobs/${id}`,body):await api.post('/jobs',body,{params:pos||{}}); nav(`/jobs/${r.data.id}`);}catch(x){setErr(errMsg(x));}finally{setBusy(false);} };
   const inp="w-full p-3 rounded-xl bg-white/70 border outline-none focus:border-ember";
