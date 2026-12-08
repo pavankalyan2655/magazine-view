@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /post
+
+Sitemap: https://www.workanywherein.taraskies.com/sitemap.xml
