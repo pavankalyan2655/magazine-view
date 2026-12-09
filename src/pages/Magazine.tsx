@@ -12,7 +12,7 @@ function Row({title,category,sub}:{title:string;category?:string;sub:string}){
   useEffect(()=>{setErr('');api.get('/jobs',{params:{category,size:10}}).then(r=>setJ(expectArray<Job>(r.data?.content,'job list'))).catch(e=>{setErr(errMsg(e));setJ([]);});},[category]);
   if(jobs&&jobs.length===0&&!err) return null;
   return <section className="mt-10">
-    <div className="flex justify-between items-end"><div><h3 className="font-serif text-3xl font-bold">{title}</h3><p className="text-sm opacity-70">{sub}</p></div>
+    <div className="flex items-end justify-between gap-3"><div className="min-w-0"><h3 className="font-serif text-2xl font-bold sm:text-3xl">{title}</h3><p className="text-sm opacity-70">{sub}</p></div>
       {category&&<Link className="text-ember text-sm" to={`/jobs?category=${encodeURIComponent(category)}`}>See all →</Link>}</div>
     {err?<p role="alert" className="mt-3 text-sm text-red-700">{err}</p>:<div className="flex gap-4 overflow-x-auto snap-x pb-3 mt-3">{jobs?jobs.map(j=><JobCard key={j.id} job={j} className="snap-start shrink-0 w-64"/>):[1,2,3].map(i=><div key={i} className="shrink-0 w-64 h-44 rounded-3xl bg-navy/10 animate-pulse"/>)}</div>}
   </section>;

@@ -1,6 +1,23 @@
 @tailwind base;@tailwind components;@tailwind utilities;
+html{overflow-x:hidden}
 body{@apply bg-ivory text-navy font-sans}
+body{min-width:320px;overflow-x:hidden}
+*{box-sizing:border-box}
+img,video,canvas,svg{max-width:100%}
+input,select,textarea,button{min-width:0}
+input,select,textarea{font-size:16px}
+.mobile-bottom-nav{border-radius:1.25rem;padding-bottom:max(.5rem,env(safe-area-inset-bottom))}
+.safety-ticker{box-shadow:0 4px 14px rgba(11,21,48,.08)}
+.safety-ticker-track{animation:safety-scroll 28s linear infinite}
+.safety-ticker:hover .safety-ticker-track{animation-play-state:paused}
+@keyframes safety-scroll{to{transform:translateX(-50%)}}
 .glass{@apply bg-white/60 backdrop-blur-xl border border-white/50 shadow-xl rounded-3xl}
 .glass-dark{@apply bg-navy/60 backdrop-blur-xl border border-white/10 shadow-xl rounded-3xl text-white}
 .btn{@apply rounded-full px-6 py-3 font-semibold transition active:scale-95}
+@media(max-width:767px){
+  .btn{padding-left:1rem;padding-right:1rem}
+  h1{overflow-wrap:anywhere}
+  h2,h3,h4,p{overflow-wrap:anywhere}
+  .glass{border-radius:1.25rem}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

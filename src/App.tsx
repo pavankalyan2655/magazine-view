@@ -9,14 +9,32 @@ export default function App(){
   const links=baseLinks;
   const member=user&&user.role!=='ADMIN';
   return <>
+    <div className="safety-ticker fixed left-0 right-0 top-[3.75rem] z-40 overflow-hidden bg-amber-100 py-1.5 text-navy md:top-[5.25rem]" role="status" aria-label="Job safety disclaimer">
+      <div className="safety-ticker-track flex w-max items-center gap-10 whitespace-nowrap text-xs font-semibold md:text-sm">
+        <span>Please verify every job posting. Do not trust blindly. Do not pay anyone who promises a job—legitimate employers pay you, not the other way around.</span>
+        <span aria-hidden="true">జీతం ఇవ్వాల్సిన ఉద్యోగం కోసం ఎవరికీ డబ్బు చెల్లించవద్దు. పోస్టు చేసిన ఉద్యోగాన్ని నమ్మడానికి ముందు ఎప్పుడూ తనిఖీ చేయండి.</span>
+        <span aria-hidden="true">Please verify every job posting. Do not trust blindly. Do not pay anyone who promises a job—legitimate employers pay you, not the other way around.</span>
+        <span aria-hidden="true">జీతం ఇవ్వాల్సిన ఉద్యోగం కోసం ఎవరికీ డబ్బు చెల్లించవద్దు. పోస్టు చేసిన ఉద్యోగాన్ని నమ్మడానికి ముందు ఎప్పుడూ తనిఖీ చేయండి.</span>
+      </div>
+    </div>
+    <nav className="glass fixed top-2 left-2 right-2 z-50 flex md:hidden items-center justify-between px-3 py-2">
+      <Link to="/" className="flex min-w-0 items-center gap-2">
+        <img src="/jobs-anywhere-logo.jpg" alt="Jobs Anywhere" className="h-9 w-9 shrink-0 rounded-full object-cover"/>
+        <b className="truncate font-serif text-base">Jobs Anywhere</b>
+      </Link>
+      <button onClick={toggleLang} className="shrink-0 rounded-full border px-2.5 py-1 text-xs">తెలుగు / EN</button>
+    </nav>
     <nav className="glass fixed top-3 left-1/2 -translate-x-1/2 z-50 hidden md:flex gap-8 px-8 py-3 items-center">
-      <b className="font-serif text-lg">Telangana Jobs</b>
+      <Link to="/" className="flex items-center gap-2">
+        <img src="/jobs-anywhere-logo.jpg" alt="Jobs Anywhere" className="h-10 w-10 rounded-full object-cover"/>
+        <b className="font-serif text-lg whitespace-nowrap">Jobs Anywhere</b>
+      </Link>
       {links.map(([to,l])=><Link key={to} to={to} className="relative">{t(l)}{(loc.pathname===to||l==='Find Jobs'&&loc.pathname==='/jobs')&&<motion.span layoutId="u" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-ember"/>}</Link>)}
     <button onClick={toggleLang} className="text-xs border rounded-full px-3 py-1">తెలుగు / EN</button></nav>
-    <nav className="glass fixed bottom-3 left-3 right-3 z-50 flex md:hidden justify-around py-2">
-      {links.map(([to,l,I])=><Link key={to} to={to} className={`flex flex-col items-center text-xs ${loc.pathname===to?'text-ember':''}`}><I size={20}/>{t(l)}</Link>)}
+    <nav className="glass mobile-bottom-nav fixed bottom-2 left-2 right-2 z-50 grid grid-cols-6 items-end gap-0 px-1 py-2 md:hidden">
+      {links.map(([to,l,I])=><Link key={to} to={to} className={`flex min-w-0 flex-col items-center gap-1 px-0.5 text-center text-[9px] leading-tight ${loc.pathname===to?'text-ember':''}`}><I size={19}/><span className="w-full truncate">{t(l)}</span></Link>)}
     </nav>
-    <AnimatePresence mode="wait"><motion.main key={loc.pathname} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0}} className="pt-24 pb-24 px-4 max-w-6xl mx-auto">
+    <AnimatePresence mode="wait"><motion.main key={loc.pathname} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0}} className="mx-auto w-full max-w-6xl px-3 pt-28 pb-24 sm:px-4 md:px-6 md:pt-32">
       <Routes location={loc}>
         <Route path="/" element={<Landing/>}/><Route path="/jobs" element={<Jobs/>}/><Route path="/jobs/:id" element={<JobDetail/>}/>
         <Route path="/magazine" element={<Magazine/>}/><Route path="/workers" element={<Workers/>}/><Route path="/dashboard" element={<Dashboard/>}/><Route path="/login" element={<Auth/>}/>

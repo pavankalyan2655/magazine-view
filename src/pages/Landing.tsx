@@ -52,9 +52,9 @@ export default function Landing(){
     <section className="relative isolate min-h-[26rem] overflow-hidden rounded-[2rem] bg-navy text-white shadow-2xl">
       <img src={categoryImage('Daily Labour',1440)} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover"/>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/75 to-navy/20"/>
-      <div className="max-w-3xl px-6 py-12 md:px-12 md:py-16">
+      <div className="max-w-3xl px-5 py-10 sm:px-6 md:px-12 md:py-16">
         <p className="text-sm font-semibold tracking-[0.2em] text-amber-300">LOCAL PEOPLE. LOCAL WORK.</p>
-        <h1 className="mt-4 font-serif text-5xl font-extrabold leading-tight md:text-7xl">Find good work.<br/>Hire local talent.</h1>
+        <h1 className="mt-4 font-serif text-4xl font-extrabold leading-[1.05] sm:text-5xl md:text-7xl">Find good work.<br/>Hire local talent.</h1>
         <p className="mt-5 max-w-xl text-lg text-white/85">Discover real opportunities nearby, or find the right people for your business.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/magazine" className="btn inline-flex items-center gap-2 bg-ember text-white">Explore jobs <ArrowRight size={18}/></Link>

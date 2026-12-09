@@ -7,8 +7,8 @@ export default function Workers(){
   if(!getUser()) return <Navigate to="/login"/>;
   const contact=async(id:string)=>{try{setPh({...phones,[id]:(await api.get(`/seekers/${id}/contact`)).data.phone});}catch(e){setErr(errMsg(e));}};
   return <div><h2 className="font-serif text-4xl font-bold">Find Workers</h2>
-    <div className="glass p-4 mt-4 flex flex-wrap gap-3"><select className="p-2 rounded-xl" value={category} onChange={e=>setCat(e.target.value)}><option value="">All categories</option>{cats.map(c=><option key={c}>{c}</option>)}</select>
-      <LocationFields className="p-2 rounded-xl" state={state} district={district} onStateChange={value=>{setState(value);setDist('');}} onDistrictChange={setDist}/>
+    <div className="glass p-4 mt-4 flex flex-col sm:flex-row flex-wrap gap-3"><select className="w-full sm:w-auto p-2 rounded-xl" value={category} onChange={e=>setCat(e.target.value)}><option value="">All categories</option>{cats.map(c=><option key={c}>{c}</option>)}</select>
+      <LocationFields className="w-full sm:w-auto p-2 rounded-xl" state={state} district={district} onStateChange={value=>{setState(value);setDist('');}} onDistrictChange={setDist}/>
       <select className="p-2 rounded-xl" value={km} onChange={e=>setKm(+e.target.value)}>{[5,10,25,50].map(k=><option key={k} value={k}>{k} km</option>)}</select>
       <button className="btn bg-emerald text-white py-2" onClick={()=>navigator.geolocation?.getCurrentPosition(p=>setPos({lat:p.coords.latitude,lng:p.coords.longitude}),()=>setErr('Location denied – use district filter.'))}>Near me</button></div>
     {err&&<p className="text-red-600 mt-3">{err}</p>}
