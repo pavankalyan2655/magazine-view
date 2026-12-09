@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {motion} from 'framer-motion';
-import {api,errMsg,Job,expectArray} from '../api';
+import {api,errMsg,Job,expectArray,getUser} from '../api';
 import JobCard from '../components/JobCard';
 import {categoryImage} from '../categoryImages';
 
@@ -9,12 +9,13 @@ const desc:Record<string,string>={'Daily Labour':'Construction, loading, farm an
 
 function Row({title,category,sub}:{title:string;category?:string;sub:string}){
   const [jobs,setJ]=useState<Job[]|null>(null); const [err,setErr]=useState('');
+  const previewOnly=!getUser();
   useEffect(()=>{setErr('');api.get('/jobs',{params:{category,size:10}}).then(r=>setJ(expectArray<Job>(r.data?.content,'job list'))).catch(e=>{setErr(errMsg(e));setJ([]);});},[category]);
   if(jobs&&jobs.length===0&&!err) return null;
   return <section className="mt-10">
     <div className="flex items-end justify-between gap-3"><div className="min-w-0"><h3 className="font-serif text-2xl font-bold sm:text-3xl">{title}</h3><p className="text-sm opacity-70">{sub}</p></div>
       {category&&<Link className="text-ember text-sm" to={`/jobs?category=${encodeURIComponent(category)}`}>See all →</Link>}</div>
-    {err?<p role="alert" className="mt-3 text-sm text-red-700">{err}</p>:<div className="flex gap-4 overflow-x-auto snap-x pb-3 mt-3">{jobs?jobs.map(j=><JobCard key={j.id} job={j} className="snap-start shrink-0 w-64"/>):[1,2,3].map(i=><div key={i} className="shrink-0 w-64 h-44 rounded-3xl bg-navy/10 animate-pulse"/>)}</div>}
+    {err?<p role="alert" className="mt-3 text-sm text-red-700">{err}</p>:<div className="flex gap-4 overflow-x-auto snap-x pb-3 mt-3">{jobs?jobs.map(j=><JobCard key={j.id} job={j} previewOnly={previewOnly} className="snap-start shrink-0 w-64"/>):[1,2,3].map(i=><div key={i} className="shrink-0 w-64 h-44 rounded-3xl bg-navy/10 animate-pulse"/>)}</div>}
   </section>;
 }
 
@@ -23,7 +24,7 @@ export default function Magazine(){
   useEffect(()=>{api.get('/categories/counts').then(r=>setC(r.data)).catch(e=>setCountsError(errMsg(e)));},[]);
   return <div>
     <h2 className="font-serif text-4xl md:text-5xl font-extrabold">What opportunity are you looking for?</h2>
-    <p className="mt-3 opacity-70">Choose a job category to find matching jobs in your state and district.</p>
+    <p className="mt-3 opacity-70">Browse job previews. Sign in to view full job details and contact information.</p>
     <Row title="Featured Opportunities" sub="Fresh requirements from your neighbourhood"/>
     <Row title="Daily Labour Requirements" category="Daily Labour" sub="Work available around your district"/>
     <Row title="Hotel and Restaurant Hiring" category="Hotel and Restaurant Staff" sub="Kitchens and dining rooms are hiring"/>

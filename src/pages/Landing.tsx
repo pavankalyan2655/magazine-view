@@ -1,7 +1,7 @@
 import {FormEvent,useEffect,useState} from 'react';
 import {Link,useNavigate} from 'react-router-dom';
 import {ArrowRight,Search} from 'lucide-react';
-import {api,errMsg,Job,expectArray} from '../api';
+import {api,errMsg,Job,expectArray,getUser} from '../api';
 import JobCard from '../components/JobCard';
 import LocationFields from '../components/LocationFields';
 import {categoryImage} from '../categoryImages';
@@ -23,6 +23,7 @@ function Count({n}:{n:number}){
 
 export default function Landing(){
   const navigate=useNavigate();
+  const user=getUser();
   const [stats,setStats]=useState<Record<string,number>|null>(null);
   const [statsError,setStatsError]=useState('');
   const [categories,setCategories]=useState<string[]>([]);
@@ -68,7 +69,7 @@ export default function Landing(){
       <Link to="/magazine" className="glass block p-5 transition hover:-translate-y-1">
         <p className="text-xs font-bold uppercase tracking-widest text-ember">For job seekers</p>
         <h2 className="mt-2 font-serif text-2xl font-bold">Find Jobs</h2>
-        <p className="mt-2 text-sm opacity-70">Browse and search published vacancies by category, state and district. Guest visitors can view public job listings.</p>
+        <p className="mt-2 text-sm opacity-70">Sign in to browse and search job openings by category, state and district.</p>
       </Link>
       <Link to="/workers" className="glass block p-5 transition hover:-translate-y-1">
         <p className="text-xs font-bold uppercase tracking-widest text-emerald">For employers</p>
@@ -77,7 +78,7 @@ export default function Landing(){
       </Link>
     </section>
 
-    <section className="glass p-5 md:p-7">
+    {user?<section className="glass p-5 md:p-7">
       <div className="mb-5">
         <h2 className="font-serif text-2xl font-bold md:text-3xl">Find a job near you</h2>
         <p className="mt-1 text-sm opacity-70">Choose a category and location to see matching openings.</p>
@@ -103,7 +104,11 @@ export default function Landing(){
         </button>
       </form>
       {categoriesError&&<p role="alert" className="mt-3 text-sm text-red-700">{categoriesError}</p>}
-    </section>
+    </section>:<section className="glass p-6 text-center">
+      <h2 className="font-serif text-2xl font-bold">Sign in to browse jobs</h2>
+      <p className="mt-2 text-sm opacity-70">Browse the previews below. Log in to see complete job details, contact employers, and show interest.</p>
+      <Link to="/login" className="btn mt-4 inline-block bg-ember text-white">Login or create account</Link>
+    </section>}
 
     <section>
       <div className="mb-4 flex items-end justify-between gap-4">
@@ -118,7 +123,7 @@ export default function Landing(){
         :featured===null
           ?<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3].map(i=><div key={i} className="h-64 animate-pulse rounded-3xl bg-navy/10"/>)}</div>
           :featured.length
-            ?<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{featured.map(job=><JobCard key={job.id} job={job}/>)}</div>
+            ?<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{featured.map(job=><JobCard key={job.id} job={job} previewOnly={!user}/>)}</div>
             :<div className="glass p-6 text-center">
               <p>No jobs have been posted yet. Be the first to share an opportunity.</p>
               <Link to="/post" className="btn mt-4 inline-block bg-ember text-white">Publish a job</Link>

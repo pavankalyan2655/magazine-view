@@ -31,20 +31,25 @@ export default function App(){
         <button onClick={toggleLang} className="rounded-full border px-2.5 py-1 text-xs">తెలుగు / EN</button>
       </div>
     </nav>
-    <nav className="glass fixed top-3 left-1/2 -translate-x-1/2 z-50 hidden md:flex gap-8 px-8 py-3 items-center">
-      <Link to="/" className="flex items-center gap-2">
-        <img src="/jobs-anywhere-logo.jpg" alt="Jobs Anywhere" className="h-10 w-10 rounded-full object-cover"/>
-        <b className="font-serif text-lg whitespace-nowrap">Jobs Anywhere</b>
+    <nav className="glass fixed top-3 left-3 right-3 z-50 hidden md:flex items-center justify-between gap-3 px-3 py-2">
+      <Link to="/" className="flex shrink-0 items-center gap-2">
+        <img src="/jobs-anywhere-logo.jpg" alt="Jobs Anywhere" className="h-8 w-8 rounded-full object-cover"/>
+        <b className="whitespace-nowrap font-serif text-sm lg:text-base">Jobs Anywhere</b>
       </Link>
-      {links.map(([to,l])=><Link key={to} to={to} className="relative">{t(l)}{(loc.pathname===to||l==='Find Jobs'&&loc.pathname==='/jobs')&&<motion.span layoutId="u" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-ember"/>}</Link>)}
-    {user?<button onClick={()=>{clearSession();window.location.href='/login';}} className="text-xs border rounded-full px-3 py-1">Logout</button>:<Link to="/login" className="text-xs border rounded-full px-3 py-1">Login</Link>}
-    <button onClick={toggleLang} className="text-xs border rounded-full px-3 py-1">తెలుగు / EN</button></nav>
+      <div className="flex min-w-0 flex-1 items-center justify-center gap-2 xl:gap-5">
+        {links.map(([to,l])=><Link key={to} to={to} className="relative whitespace-nowrap text-[11px] lg:text-xs xl:text-sm">{t(l)}{(loc.pathname===to||l==='Find Jobs'&&loc.pathname==='/jobs')&&<motion.span layoutId="u" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-ember"/>}</Link>)}
+      </div>
+      <div className="flex shrink-0 items-center gap-2">
+        {user?<button onClick={()=>{clearSession();window.location.href='/login';}} className="whitespace-nowrap rounded-full border px-2 py-1 text-[11px] lg:px-3 lg:text-xs">Logout</button>:<Link to="/login" className="whitespace-nowrap rounded-full border px-2 py-1 text-[11px] lg:px-3 lg:text-xs">Login</Link>}
+        <button onClick={toggleLang} className="whitespace-nowrap rounded-full border px-2 py-1 text-[11px] lg:px-3 lg:text-xs">తెలుగు / EN</button>
+      </div>
+    </nav>
     <nav className="glass mobile-bottom-nav fixed bottom-2 left-2 right-2 z-50 grid grid-cols-6 items-end gap-0 px-1 py-2 md:hidden">
       {links.map(([to,l,I])=><Link key={to} to={to} className={`flex min-w-0 flex-col items-center gap-1 px-0.5 text-center text-[9px] leading-tight ${loc.pathname===to?'text-ember':''}`}><I size={19}/><span className="w-full truncate">{t(l)}</span></Link>)}
     </nav>
     <AnimatePresence mode="wait"><motion.main key={loc.pathname} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0}} className="mx-auto w-full max-w-6xl px-3 pt-28 pb-12 sm:px-4 md:px-6 md:pt-32">
       <Routes location={loc}>
-        <Route path="/" element={<Landing/>}/><Route path="/jobs" element={<Jobs/>}/><Route path="/jobs/:id" element={<JobDetail/>}/>
+        <Route path="/" element={<Landing/>}/><Route path="/jobs" element={member?<Jobs/>:<Navigate to="/login" replace/>}/><Route path="/jobs/:id" element={member?<JobDetail/>:<Navigate to="/login" replace/>}/>
         <Route path="/magazine" element={<Magazine/>}/><Route path="/workers" element={<Workers/>}/><Route path="/dashboard" element={<Dashboard/>}/><Route path="/login" element={<Auth/>}/>
         <Route path="/post" element={member?<PostJob/>:<Navigate to="/login"/>}/><Route path="/post/:id" element={member?<PostJob/>:<Navigate to="/login"/>}/>
       </Routes></motion.main></AnimatePresence>
