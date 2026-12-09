@@ -1,5 +1,6 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-html{overflow-x:hidden}
+html{overflow-x:hidden;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
 body{@apply bg-ivory text-navy font-sans}
 body{min-width:320px;overflow-x:hidden}
 *{box-sizing:border-box}

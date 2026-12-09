@@ -49,12 +49,12 @@ export default function Landing(){
   };
 
   return <div className="space-y-12">
-    <section className="relative isolate min-h-[26rem] overflow-hidden rounded-[2rem] bg-navy text-white shadow-2xl">
+    <section className="relative isolate min-h-[20rem] overflow-hidden rounded-[2rem] bg-navy text-white shadow-2xl md:min-h-[22rem]">
       <img src={categoryImage('Daily Labour',1440)} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover"/>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/75 to-navy/20"/>
-      <div className="max-w-3xl px-5 py-10 sm:px-6 md:px-12 md:py-16">
+      <div className="max-w-3xl px-5 py-8 sm:px-6 md:px-12 md:py-12">
         <p className="text-sm font-semibold tracking-[0.2em] text-amber-300">LOCAL PEOPLE. LOCAL WORK.</p>
-        <h1 className="mt-4 font-serif text-4xl font-extrabold leading-[1.05] sm:text-5xl md:text-7xl">Find good work.<br/>Hire local talent.</h1>
+        <h1 className="mt-3 font-serif text-4xl font-extrabold leading-[1.05] sm:text-5xl md:text-6xl">Find good work.<br/>Hire local talent.</h1>
         <p className="mt-5 max-w-xl text-lg text-white/85">Discover real opportunities nearby, or find the right people for your business.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/magazine" className="btn inline-flex items-center gap-2 bg-ember text-white">Explore jobs <ArrowRight size={18}/></Link>
@@ -62,6 +62,19 @@ export default function Landing(){
         </div>
         <p className="mt-4 text-sm text-white/75">One account to find work and publish jobs.</p>
       </div>
+    </section>
+
+    <section className="grid gap-4 md:grid-cols-2" aria-label="Choose what you need">
+      <Link to="/magazine" className="glass block p-5 transition hover:-translate-y-1">
+        <p className="text-xs font-bold uppercase tracking-widest text-ember">For job seekers</p>
+        <h2 className="mt-2 font-serif text-2xl font-bold">Find Jobs</h2>
+        <p className="mt-2 text-sm opacity-70">Browse and search published vacancies by category, state and district. Guest visitors can view public job listings.</p>
+      </Link>
+      <Link to="/workers" className="glass block p-5 transition hover:-translate-y-1">
+        <p className="text-xs font-bold uppercase tracking-widest text-emerald">For employers</p>
+        <h2 className="mt-2 font-serif text-2xl font-bold">Find Workers</h2>
+        <p className="mt-2 text-sm opacity-70">Search registered people by skills and location. This private employer directory requires login to protect worker details.</p>
+      </Link>
     </section>
 
     <section className="glass p-5 md:p-7">

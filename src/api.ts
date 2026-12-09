@@ -47,5 +47,16 @@ export const errMsg = (e: unknown):string => {
   if(e instanceof Error&&e.message) return e.message;
   return 'The request could not be completed. Please try again.';
 };
-export const getUser = () => { try { return JSON.parse(localStorage.getItem('user') || 'null'); } catch { return null; } };
+export const SESSION_TIMEOUT_MS=30*60*1000;
+export const clearSession=()=>{localStorage.removeItem('token');localStorage.removeItem('user');localStorage.removeItem('sessionLastActivity');};
+export const getUser = () => {
+  try {
+    const token=localStorage.getItem('token');
+    const lastActivity=Number(localStorage.getItem('sessionLastActivity')||0);
+    if(!token) return null;
+    if(!lastActivity||Date.now()-lastActivity>SESSION_TIMEOUT_MS){clearSession();return null;}
+    localStorage.setItem('sessionLastActivity',String(Date.now()));
+    return JSON.parse(localStorage.getItem('user')||'null');
+  } catch {clearSession();return null;}
+};
 export const km=(a:{lat:number,lng:number},j:any)=>{const c=j.location?.coordinates;if(!c)return null;const r=Math.PI/180,R=6371,dl=(c[1]-a.lat)*r,dg=(c[0]-a.lng)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(c[1]*r)*Math.sin(dg/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h))*10)/10;};
