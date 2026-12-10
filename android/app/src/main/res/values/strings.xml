@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FindNewJob</string>
+    <string name="title_activity_main">FindNewJob</string>
+    <string name="package_name">com.taraskies.findnewjob</string>
+    <string name="custom_url_scheme">com.taraskies.findnewjob</string>
+</resources>

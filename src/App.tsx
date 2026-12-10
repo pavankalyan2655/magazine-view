@@ -23,8 +23,8 @@ export default function App(){
   return <>
     <nav className="glass fixed top-2 left-2 right-2 z-50 flex md:hidden items-center justify-between px-3 py-2">
       <Link to="/" className="flex min-w-0 items-center gap-2">
-        <img src="/jobs-anywhere-logo.jpg" alt="Jobs Anywhere" className="h-9 w-9 shrink-0 rounded-full object-cover"/>
-        <b className="truncate font-serif text-base">Jobs Anywhere</b>
+        <img src="/jobs-anywhere-logo.jpg" alt="FindNewJob" className="h-9 w-9 shrink-0 rounded-full object-cover"/>
+        <b className="truncate font-serif text-base">FindNewJob</b>
       </Link>
       <div className="flex shrink-0 items-center gap-2">
         {user?<button onClick={()=>{clearSession();window.location.href='/login';}} className="rounded-full border px-2.5 py-1 text-xs">Logout</button>:<Link to="/login" className="rounded-full border px-2.5 py-1 text-xs">Login</Link>}
@@ -33,8 +33,8 @@ export default function App(){
     </nav>
     <nav className="glass fixed top-3 left-3 right-3 z-50 hidden md:flex items-center justify-between gap-3 px-3 py-2">
       <Link to="/" className="flex shrink-0 items-center gap-2">
-        <img src="/jobs-anywhere-logo.jpg" alt="Jobs Anywhere" className="h-8 w-8 rounded-full object-cover"/>
-        <b className="whitespace-nowrap font-serif text-sm lg:text-base">Jobs Anywhere</b>
+        <img src="/jobs-anywhere-logo.jpg" alt="FindNewJob" className="h-8 w-8 rounded-full object-cover"/>
+        <b className="whitespace-nowrap font-serif text-sm lg:text-base">FindNewJob</b>
       </Link>
       <div className="flex min-w-0 flex-1 items-center justify-center gap-2 xl:gap-5">
         {links.map(([to,l])=><Link key={to} to={to} className="relative whitespace-nowrap text-[11px] lg:text-xs xl:text-sm">{t(l)}{(loc.pathname===to||l==='Find Jobs'&&loc.pathname==='/jobs')&&<motion.span layoutId="u" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-ember"/>}</Link>)}
@@ -65,9 +65,9 @@ export default function App(){
       <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-2 md:grid-cols-3">
         <div>
           <Link to="/" className="flex items-center gap-3">
-            <img src="/jobs-anywhere-logo.jpg" alt="Jobs Anywhere" className="h-12 w-12 rounded-full object-cover"/>
+            <img src="/jobs-anywhere-logo.jpg" alt="FindNewJob" className="h-12 w-12 rounded-full object-cover"/>
             <div>
-              <p className="font-serif text-xl font-bold">Jobs Anywhere</p>
+              <p className="font-serif text-xl font-bold">FindNewJob</p>
               <p className="text-xs text-white/70">By Taraskies</p>
             </div>
           </Link>
@@ -91,7 +91,7 @@ export default function App(){
         </div>
       </div>
       <div className="mx-auto mt-8 flex max-w-6xl flex-col gap-2 border-t border-white/10 pt-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} Jobs Anywhere by Taraskies. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} FindNewJob by Taraskies. All rights reserved.</p>
         <p>Verify jobs and never pay for employment opportunities.</p>
       </div>
     </footer>
